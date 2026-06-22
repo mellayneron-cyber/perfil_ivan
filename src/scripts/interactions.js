@@ -284,9 +284,14 @@
 
     // Get the current text and split into lines
     const fullText = target.textContent;
+    // Keep full text visible by default; only animate if motion is allowed
+    target.classList.add('typewriter-cursor');
+    if (!R) {
+      // Reduced motion: just keep the text as-is
+      return;
+    }
     const lines = fullText.split('\n').filter(l => l.trim().length > 0);
     target.textContent = '';
-    target.classList.add('typewriter-cursor');
 
     let lineIdx = 0;
     let charIdx = 0;
