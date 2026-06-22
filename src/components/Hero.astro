@@ -50,7 +50,7 @@ const qfv = quickFacts[locale].values;
     <!-- Photo frame with banknote-style border -->
     <div class="photo-frame" data-reveal>
       <div class="photo-frame-inner">
-        <img src="/images/yifan-photo.png" alt="Yifan Zhao" class="w-full h-full object-cover" />
+        <img src={`${import.meta.env.BASE_URL}/images/yifan-photo.png`} alt="Yifan Zhao" class="w-full h-full object-cover" />
       </div>
       <div class="photo-frame-corner photo-frame-corner--tl">┌</div>
       <div class="photo-frame-corner photo-frame-corner--tr">┐</div>
@@ -64,28 +64,28 @@ const qfv = quickFacts[locale].values;
       <div class="space-y-3 font-mono text-xs">
         <div class="flex justify-between items-center">
           <span class="text-ink/50 dark:text-paper/50 flex items-center gap-2">
-            <img src="/images/icon-location.png" alt="" class="w-4 h-4 invert dark:invert-0" style="filter: brightness(0) saturate(100%); opacity: 0.5;" />
+            <img src={`${import.meta.env.BASE_URL}/images/icon-location.png`} alt="" class="w-4 h-4 invert dark:invert-0" style="filter: brightness(0) saturate(100%); opacity: 0.5;" />
             {qf.location}
           </span>
           <span>CDMX, MX</span>
         </div>
         <div class="flex justify-between items-center">
           <span class="text-ink/50 dark:text-paper/50 flex items-center gap-2">
-            <img src="/images/icon-network.png" alt="" class="w-4 h-4" style="filter: brightness(0) saturate(100%); opacity: 0.5;" />
+            <img src={`${import.meta.env.BASE_URL}/images/icon-network.png`} alt="" class="w-4 h-4" style="filter: brightness(0) saturate(100%); opacity: 0.5;" />
             {qf.languages}
           </span>
           <span>ZH · EN · ES</span>
         </div>
         <div class="flex justify-between items-center">
           <span class="text-ink/50 dark:text-paper/50 flex items-center gap-2">
-            <img src="/images/icon-network.png" alt="" class="w-4 h-4" style="filter: brightness(0) saturate(100%); opacity: 0.5;" />
+            <img src={`${import.meta.env.BASE_URL}/images/icon-network.png`} alt="" class="w-4 h-4" style="filter: brightness(0) saturate(100%); opacity: 0.5;" />
             {qf.sector}
           </span>
           <span>{qfv.sector}</span>
         </div>
         <div class="flex justify-between items-center">
           <span class="text-ink/50 dark:text-paper/50 flex items-center gap-2">
-            <img src="/images/icon-ai.png" alt="" class="w-4 h-4" style="filter: brightness(0) saturate(100%); opacity: 0.5;" />
+            <img src={`${import.meta.env.BASE_URL}/images/icon-ai.png`} alt="" class="w-4 h-4" style="filter: brightness(0) saturate(100%); opacity: 0.5;" />
             {qf.focus}
           </span>
           <span>{qfv.focus}</span>

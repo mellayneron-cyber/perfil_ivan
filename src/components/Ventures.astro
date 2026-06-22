@@ -12,14 +12,14 @@ const dict = getDictionary(locale);
 <section id="ventures" class="grid-12 px-6 md:px-12 py-24 border-t border-ink/10 dark:border-paper/10 bg-dust/30 dark:bg-paper/5 relative overflow-hidden">
   <!-- Banknote watermarks -->
   <div class="banknote-watermark banknote-watermark--3 float-anim" style="animation-delay: -3s;">
-    <img src="/images/icon-ai.png" alt="" />
+    <img src={`${import.meta.env.BASE_URL}/images/icon-ai.png`} alt="" />
   </div>
   <div class="col-span-12 lg:col-span-3 mb-12 lg:mb-0 relative z-10" data-reveal>
     <div class="label-mono text-copper mb-4">// 02</div>
     <h2 class="heading-section">{dict.ventures.title}</h2>
     <div class="mt-8 hidden lg:block">
       <div class="icon-frame-wipe max-w-[120px]" data-wipe-reveal data-wipe-from-left>
-        <img src="/images/icon-network.png" alt="" class="w-full h-full object-contain p-2" />
+        <img src={`${import.meta.env.BASE_URL}/images/icon-network.png`} alt="" class="w-full h-full object-contain p-2" />
       </div>
       <p class="label-mono text-ink/40 dark:text-paper/40 mt-3">// DISTRIBUTION NETWORK</p>
     </div>

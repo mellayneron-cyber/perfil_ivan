@@ -2,7 +2,8 @@ import { defineConfig } from 'astro/config';
 import tailwind from '@astrojs/tailwind';
 
 export default defineConfig({
-  site: 'https://yifan-zhao.vercel.app',
+  site: 'https://mellayneron-cyber.github.io',
+  base: '/perfil_ivan',
   integrations: [
     tailwind()
   ],

@@ -12,13 +12,19 @@ const { locale, title, description } = Astro.props;
 const dict = getDictionary(locale);
 const pageTitle = title || dict.meta.title;
 const pageDesc = description || dict.meta.description;
+const baseUrl = import.meta.env.BASE_URL;
 const pathname = Astro.url.pathname;
-const pathWithoutLocale = pathname.replace(/^\/(zh|en|es)/, '') || '/';
+// Remove base URL prefix and locale from current path
+let pathWithoutLocale = pathname;
+if (pathWithoutLocale.startsWith(baseUrl)) {
+  pathWithoutLocale = pathWithoutLocale.slice(baseUrl.length);
+}
+pathWithoutLocale = pathWithoutLocale.replace(/^\/(zh|en|es)/, '') || '/';
 
 const localeUrls = {
-  zh: `/zh${pathWithoutLocale}`,
-  en: `/en${pathWithoutLocale}`,
-  es: `/es${pathWithoutLocale}`
+  zh: `${baseUrl}/zh${pathWithoutLocale}`,
+  en: `${baseUrl}/en${pathWithoutLocale}`,
+  es: `${baseUrl}/es${pathWithoutLocale}`
 };
 ---
 
@@ -35,8 +41,8 @@ const localeUrls = {
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..900,0..100,0..1&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/styles/interactions.css" />
-  <link rel="stylesheet" href="/styles/cool-ux.css" />
+  <link rel="stylesheet" href={`${import.meta.env.BASE_URL}/styles/interactions.css`} />
+  <link rel="stylesheet" href={`${import.meta.env.BASE_URL}/styles/cool-ux.css`} />
 </head>
 <body class="min-h-screen">
   <!-- Locale Switcher (fixed top, below theme toggle) -->
@@ -75,6 +81,6 @@ const localeUrls = {
   </footer>
   </div>
   <div class="noise-overlay"></div>
-  <script src="/scripts/interactions.js" defer></script>
+  <script src={`${import.meta.env.BASE_URL}/scripts/interactions.js`} defer></script>
 </body>
 </html>

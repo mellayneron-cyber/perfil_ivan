@@ -15,10 +15,10 @@ const iconMap = ['/images/icon-network.png', '/images/icon-content.png', '/image
 <section id="now" class="grid-12 px-6 md:px-12 py-24 border-t border-ink/10 dark:border-paper/10 relative overflow-hidden">
   <!-- Banknote watermarks -->
   <div class="banknote-watermark banknote-watermark--1 float-anim">
-    <img src="/images/icon-network.png" alt="" />
+    <img src={`${import.meta.env.BASE_URL}/images/icon-network.png`} alt="" />
   </div>
   <div class="banknote-watermark banknote-watermark--2 float-anim" style="animation-delay: -2s;">
-    <img src="/images/icon-content.png" alt="" />
+    <img src={`${import.meta.env.BASE_URL}/images/icon-content.png`} alt="" />
   </div>
   <div class="col-span-12 lg:col-span-3 mb-12 lg:mb-0 relative z-10" data-reveal>
     <div class="label-mono text-copper mb-4">// 01</div>
