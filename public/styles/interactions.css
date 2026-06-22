@@ -462,7 +462,7 @@
 }
 .dark .channel-summary { border-color: rgba(255, 255, 255, 0.08); }
 .channel-summary-num {
-  font-family: 'Playfair Display', serif;
+  font-family: 'Fraunces', Georgia, serif;
   font-size: 4rem;
   line-height: 1;
   color: #FF5C00;
