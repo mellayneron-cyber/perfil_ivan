@@ -1,0 +1,80 @@
+---
+import { getDictionary, type Locale, localeLabels } from '../i18n';
+import '../styles/global.css';
+
+interface Props {
+  locale: Locale;
+  title?: string;
+  description?: string;
+}
+
+const { locale, title, description } = Astro.props;
+const dict = getDictionary(locale);
+const pageTitle = title || dict.meta.title;
+const pageDesc = description || dict.meta.description;
+const pathname = Astro.url.pathname;
+const pathWithoutLocale = pathname.replace(/^\/(zh|en|es)/, '') || '/';
+
+const localeUrls = {
+  zh: `/zh${pathWithoutLocale}`,
+  en: `/en${pathWithoutLocale}`,
+  es: `/es${pathWithoutLocale}`
+};
+---
+
+<!DOCTYPE html>
+<html lang={locale} class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{pageTitle}</title>
+  <meta name="description" content={pageDesc} />
+  <meta property="og:title" content={pageTitle} />
+  <meta property="og:description" content={pageDesc} />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..900,0..100,0..1&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles/interactions.css" />
+  <link rel="stylesheet" href="/styles/cool-ux.css" />
+</head>
+<body class="min-h-screen">
+  <!-- Locale Switcher (fixed top, below theme toggle) -->
+  <nav class="fixed top-1 right-32 z-50 flex gap-1 bg-paper/90 dark:bg-ink/90 backdrop-blur-sm border border-ink/10 dark:border-paper/10 px-1 py-1">
+    {Object.entries(localeLabels).map(([key, label]) => (
+      <a
+        href={localeUrls[key as Locale]}
+        class:list={[
+          "px-3 py-1 font-mono text-xs uppercase tracking-wider transition-colors",
+          key === locale
+            ? "bg-copper text-paper"
+            : "text-ink/60 dark:text-paper/60 hover:text-ink dark:hover:text-paper"
+        ]}
+      >
+        {label}
+      </a>
+    ))}
+  </nav>
+
+  <!-- Cool UX Layer: aurora + grid + noise (fixed backgrounds) -->
+  <div class="aurora-bg">
+    <div class="aurora-orb aurora-orb--1"></div>
+    <div class="aurora-orb aurora-orb--2"></div>
+    <div class="aurora-orb aurora-orb--3"></div>
+  </div>
+  <div class="grid-bg"></div>
+
+  <div class="relative z-10">
+  <slot />
+
+  <footer class="border-t border-ink/10 dark:border-paper/10 mt-32 py-8">
+    <div class="max-w-7xl mx-auto px-6 md:px-12 flex flex-col md:flex-row justify-between gap-4 font-mono text-xs uppercase tracking-wider text-ink/50 dark:text-paper/50">
+      <div>© 2026 YIFAN ZHAO · MÉXICO CITY</div>
+      <div>BUILT WITH ASTRO · DEPLOYED ON VERCEL</div>
+    </div>
+  </footer>
+  </div>
+  <div class="noise-overlay"></div>
+  <script src="/scripts/interactions.js" defer></script>
+</body>
+</html>

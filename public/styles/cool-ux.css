@@ -1,0 +1,259 @@
+/* =====================================================================
+   Yifan Portfolio — Cool UX Layer
+   Inspired by Aceternity UI, Magic UI, ibelick/background-snippets
+   ===================================================================== */
+
+/* --- Varied reveal modes (NOT uniform reflex) --- */
+[data-reveal-mode] {
+  opacity: 1; /* Content visible by default (don't gate visibility) */
+  transition: opacity 600ms cubic-bezier(0.16, 1, 0.3, 1),
+              transform 600ms cubic-bezier(0.16, 1, 0.3, 1),
+              filter 600ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal-fade-up {
+  transform: translateY(0);
+}
+/* already default visible */
+.reveal-wipe-up {
+  clip-path: inset(0 0 0 0);
+}
+.reveal-fade-in {
+  opacity: 1;
+}
+.reveal-blur-in {
+  filter: blur(0);
+}
+.reveal-slide-up {
+  transform: translateY(0);
+}
+
+/* Initial states (subtle, won't break if JS fails) */
+[data-reveal-mode="fade-up"]:not(.reveal-fade-up) > * {
+  opacity: 0.4;
+  transform: translateY(8px);
+  transition: opacity 600ms ease, transform 600ms ease;
+}
+[data-reveal-mode="blur-in"]:not(.reveal-blur-in) {
+  filter: blur(2px);
+}
+[data-reveal-mode="slide-up"]:not(.reveal-slide-up) {
+  transform: translateY(12px);
+}
+
+/* --- Noise texture overlay (印刷纸张感) --- */
+.noise-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9998;
+  opacity: 0.04;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.dark .noise-overlay {
+  opacity: 0.08;
+  mix-blend-mode: overlay;
+}
+
+/* --- Grid + beam background (ibelick 风格) --- */
+.grid-bg {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    linear-gradient(rgba(0, 0, 0, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.04) 1px, transparent 1px);
+  background-size: 60px 60px;
+  mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
+  -webkit-mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
+}
+.dark .grid-bg {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+}
+
+/* --- Aurora mesh gradient background (slowly drifting, copper accent) --- */
+.aurora-bg {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+.aurora-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.3;
+  animation: aurora-float 22s ease-in-out infinite;
+}
+.aurora-orb--1 {
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, oklch(55% 0.18 50 / 0.5) 0%, transparent 70%);
+  top: -200px;
+  right: -200px;
+  animation-delay: 0s;
+}
+.aurora-orb--2 {
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, oklch(40% 0.08 130 / 0.4) 0%, transparent 70%);
+  bottom: -150px;
+  left: -150px;
+  animation-delay: -8s;
+}
+.aurora-orb--3 {
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, oklch(50% 0.15 40 / 0.3) 0%, transparent 70%);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  animation-delay: -15s;
+}
+@keyframes aurora-float {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  25% { transform: translate(50px, -30px) scale(1.1); }
+  50% { transform: translate(-30px, 50px) scale(0.95); }
+  75% { transform: translate(-50px, -20px) scale(1.05); }
+}
+.dark .aurora-orb { opacity: 0.45; }
+
+/* --- Banknote watermark background (STRONG gradient mask + parallax) --- */
+.banknote-watermark {
+  position: absolute;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.2;
+  mix-blend-mode: multiply;
+  /* Top-to-bottom gradient: fully visible top 0-25%, fading through 75% */
+  -webkit-mask-image: linear-gradient(to bottom, black 0%, black 25%, rgba(0,0,0,0.6) 55%, transparent 95%);
+  mask-image: linear-gradient(to bottom, black 0%, black 25%, rgba(0,0,0,0.6) 55%, transparent 95%);
+  transition: transform 800ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.dark .banknote-watermark {
+  opacity: 0.28;
+  mix-blend-mode: screen;
+}
+.banknote-watermark img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: contrast(1.4) brightness(0.85);
+}
+.dark .banknote-watermark img {
+  filter: contrast(1.4) brightness(1.4) invert(1);
+}
+.banknote-watermark--1 {
+  top: 5%;
+  right: 5%;
+  width: 360px;
+  height: 360px;
+  transform: rotate(15deg);
+}
+.banknote-watermark--2 {
+  top: 25%;
+  left: 4%;
+  width: 300px;
+  height: 300px;
+  transform: rotate(-12deg);
+}
+.banknote-watermark--3 {
+  top: 50%;
+  right: 8%;
+  width: 240px;
+  height: 240px;
+  transform: rotate(8deg);
+  opacity: 0.12;
+}
+.dark .banknote-watermark--3 { opacity: 0.16; }
+
+/* --- Magnetic button effect --- */
+.magnetic {
+  transition: transform 250ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+/* --- Spotlight card effect (cursor-following light) --- */
+.spotlight-card {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.spotlight-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    400px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    rgba(255, 92, 0, 0.12),
+    transparent 40%
+  );
+  opacity: 0;
+  transition: opacity 400ms ease;
+  pointer-events: none;
+  z-index: 1;
+}
+.spotlight-card:hover::before { opacity: 1; }
+.dark .spotlight-card::before {
+  background: radial-gradient(
+    400px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    rgba(255, 92, 0, 0.2),
+    transparent 40%
+  );
+}
+
+/* --- Shimmer text (text that has a moving highlight) --- */
+.shimmer-text {
+  background: linear-gradient(
+    90deg,
+    currentColor 0%,
+    currentColor 40%,
+    rgba(255, 92, 0, 0.9) 50%,
+    currentColor 60%,
+    currentColor 100%
+  );
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer 4s linear infinite;
+}
+@keyframes shimmer {
+  0% { background-position: 100% 0; }
+  100% { background-position: -100% 0; }
+}
+
+/* --- Animated beam from button --- */
+.btn-beam {
+  position: relative;
+  overflow: hidden;
+}
+.btn-beam::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, transparent 30%, rgba(255, 255, 255, 0.4) 50%, transparent 70%);
+  transform: translateX(-100%);
+  transition: transform 700ms cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+.btn-beam:hover::after {
+  transform: translateX(100%);
+}
+
+/* --- Floating animation (subtle hover lift) --- */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+.float-anim { animation: float 4s ease-in-out infinite; }
+
+/* --- Glow ring on focus --- */
+.glow-ring:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px #FF5C00, 0 0 20px rgba(255, 92, 0, 0.4);
+}

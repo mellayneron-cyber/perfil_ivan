@@ -1,0 +1,35 @@
+---
+import { getDictionary, type Locale } from '../i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const dict = getDictionary(locale);
+---
+
+<section id="philosophy" class="grid-12 px-6 md:px-12 py-24 border-t border-ink/10 dark:border-paper/10 bg-paper dark:bg-ink text-ink dark:text-paper">
+  <div class="col-span-12 lg:col-span-3 mb-12 lg:mb-0" data-reveal>
+    <div class="label-mono text-copper mb-4">// 04</div>
+    <h2 class="heading-section">{dict.philosophy.title}</h2>
+    <p class="label-mono text-ink/50 dark:text-paper/50 mt-4">{dict.philosophy.intro}</p>
+  </div>
+
+  <div class="col-span-12 lg:col-span-9 space-y-12">
+    {dict.philosophy.items.map(item => (
+      <article class="grid grid-cols-12 gap-4 group hover:bg-copper/5 -mx-2 px-2 py-2 rounded transition-colors" data-philosophy-item data-reveal>
+        <div class="col-span-2 md:col-span-1">
+          <div class="font-mono text-copper text-2xl md:text-3xl">{item.key}</div>
+        </div>
+        <div class="col-span-10 md:col-span-11">
+          <h3 class="font-serif text-2xl md:text-4xl leading-tight mb-4">{item.title}</h3>
+          <p class="text-base md:text-lg leading-relaxed text-ink/70 dark:text-paper/70 max-w-3xl">{item.desc}</p>
+          <div data-philosophy-detail class="text-sm text-copper/80 font-mono">
+            // tap to collapse
+          </div>
+        </div>
+      </article>
+    ))}
+  </div>
+</section>

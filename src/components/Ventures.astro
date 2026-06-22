@@ -1,0 +1,63 @@
+---
+import { getDictionary, type Locale } from '../i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const dict = getDictionary(locale);
+---
+
+<section id="ventures" class="grid-12 px-6 md:px-12 py-24 border-t border-ink/10 dark:border-paper/10 bg-dust/30 dark:bg-paper/5 relative overflow-hidden">
+  <!-- Banknote watermarks -->
+  <div class="banknote-watermark banknote-watermark--3 float-anim" style="animation-delay: -3s;">
+    <img src="/images/icon-ai.png" alt="" />
+  </div>
+  <div class="col-span-12 lg:col-span-3 mb-12 lg:mb-0 relative z-10" data-reveal>
+    <div class="label-mono text-copper mb-4">// 02</div>
+    <h2 class="heading-section">{dict.ventures.title}</h2>
+    <div class="mt-8 hidden lg:block">
+      <div class="icon-frame-wipe max-w-[120px]" data-wipe-reveal data-wipe-from-left>
+        <img src="/images/icon-network.png" alt="" class="w-full h-full object-contain p-2" />
+      </div>
+      <p class="label-mono text-ink/40 dark:text-paper/40 mt-3">// DISTRIBUTION NETWORK</p>
+    </div>
+  </div>
+
+  <div class="col-span-12 lg:col-span-9 space-y-16 relative z-10">
+    {dict.ventures.ventures.map((v, i) => (
+      <article class="group" data-reveal>
+        <header class="grid grid-cols-12 gap-4 mb-6 pb-6 border-b border-ink/20 dark:border-paper/20">
+          <div class="col-span-12 md:col-span-3">
+            <div class="label-mono text-copper mb-2">{v.period}</div>
+            <div class="font-mono text-xs text-ink/60 dark:text-paper/60">{v.role}</div>
+          </div>
+          <div class="col-span-12 md:col-span-9">
+            <h3 class="font-serif text-4xl md:text-6xl tracking-tight leading-none mb-4">{v.name}</h3>
+            <p class="text-base md:text-lg leading-relaxed text-ink/70 dark:text-paper/70 max-w-3xl">{v.desc}</p>
+          </div>
+        </header>
+
+        {v.milestones && (
+          <ul class="space-y-3 pl-4 border-l-2 border-copper/30">
+            {v.milestones.map(m => (
+              <li class="flex gap-3 text-base text-ink/80 dark:text-paper/80 leading-relaxed">
+                <span class="text-copper mt-1 font-mono text-xs">▸</span>
+                <span>{m}</span>
+              </li>
+            ))}
+          </ul>
+        )}
+      </article>
+    ))}
+
+    <!-- Channel mix chart (Module 10) -->
+    <div class="mt-16" data-reveal>
+      <div class="label-mono text-copper mb-4">// CHANNEL_MIX</div>
+      <h3 class="font-serif text-2xl md:text-3xl mb-6">{dict.channelMix.title}</h3>
+      <div data-channel-chart data-channels={JSON.stringify(dict.channelMix.channels)} data-note={dict.channelMix.note} data-total-label={dict.channelMix.totalLabel}></div>
+      <p class="label-mono text-ink/40 dark:text-paper/40 mt-3">// {dict.channelMix.note}</p>
+    </div>
+  </div>
+</section>

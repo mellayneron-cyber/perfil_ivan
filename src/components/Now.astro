@@ -1,0 +1,46 @@
+---
+import { getDictionary, type Locale } from '../i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const dict = getDictionary(locale);
+
+// Banknote-style icon mapping for each Now item
+const iconMap = ['/images/icon-network.png', '/images/icon-content.png', '/images/icon-ai.png'];
+---
+
+<section id="now" class="grid-12 px-6 md:px-12 py-24 border-t border-ink/10 dark:border-paper/10 relative overflow-hidden">
+  <!-- Banknote watermarks -->
+  <div class="banknote-watermark banknote-watermark--1 float-anim">
+    <img src="/images/icon-network.png" alt="" />
+  </div>
+  <div class="banknote-watermark banknote-watermark--2 float-anim" style="animation-delay: -2s;">
+    <img src="/images/icon-content.png" alt="" />
+  </div>
+  <div class="col-span-12 lg:col-span-3 mb-12 lg:mb-0 relative z-10" data-reveal>
+    <div class="label-mono text-copper mb-4">// 01</div>
+    <h2 class="heading-section">{dict.now.title}</h2>
+  </div>
+
+  <div class="col-span-12 lg:col-span-9 space-y-6 relative z-10">
+    {dict.now.items.map((item, i) => (
+      <article class="grid grid-cols-12 gap-4 py-6 border-b border-ink/10 dark:border-paper/10 last:border-0 group hover:bg-dust/30 dark:hover:bg-paper/5 transition-colors px-2 -mx-2" data-reveal>
+        <div class="col-span-12 md:col-span-2">
+          <div class="icon-frame-wipe" data-wipe-reveal data-wipe-from-left>
+            <img src={iconMap[i]} alt="" class="w-full h-full object-contain p-2" />
+          </div>
+          <div class="label-mono text-ink/50 dark:text-paper/50 mt-3">{item.tag}</div>
+        </div>
+        <div class="col-span-12 md:col-span-4">
+          <h3 class="font-serif text-2xl md:text-3xl leading-tight">{item.title}</h3>
+        </div>
+        <div class="col-span-12 md:col-span-6">
+          <p class="text-base leading-relaxed text-ink/70 dark:text-paper/70">{item.detail}</p>
+        </div>
+      </article>
+    ))}
+  </div>
+</section>

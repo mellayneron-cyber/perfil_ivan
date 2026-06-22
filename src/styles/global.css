@@ -1,0 +1,73 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: 'Inter', system-ui, sans-serif;
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-parchment text-ink antialiased;
+    font-feature-settings: 'ss01', 'ss02';
+  }
+  .dark body {
+    @apply bg-ink text-bone;
+  }
+  ::selection {
+    @apply bg-copper text-parchment;
+  }
+  /* Body line cap per impeccable rule (65-75ch) */
+  .prose-body { max-width: 68ch; }
+}
+
+@layer components {
+  .grid-12 {
+    @apply grid grid-cols-12 gap-4;
+  }
+  /* Display heading: uses Fraunces variable axes for optical sizing */
+  .heading-display {
+    font-family: 'Fraunces', Georgia, serif;
+    font-variation-settings: 'opsz' 144, 'SOFT' 30, 'WONK' 0;
+    @apply text-5xl md:text-7xl lg:text-8xl leading-[0.95];
+    letter-spacing: -0.03em;
+  }
+  .heading-section {
+    font-family: 'Fraunces', Georgia, serif;
+    font-variation-settings: 'opsz' 96, 'SOFT' 50;
+    @apply text-3xl md:text-5xl leading-tight;
+    letter-spacing: -0.02em;
+  }
+  .label-mono {
+    @apply font-mono text-xs uppercase tracking-widest;
+  }
+  .divider {
+    @apply border-t border-ink/10 dark:border-bone/10;
+  }
+  .number-stat {
+    font-family: 'Fraunces', Georgia, serif;
+    font-variation-settings: 'opsz' 144;
+    @apply text-6xl md:text-8xl tabular-nums;
+  }
+  /* Physics: active state for interactive elements (12 principles) */
+  .btn,
+  a[class*="btn"],
+  button,
+  [data-philosophy-item] {
+    transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .btn:active,
+  button:active {
+    transform: scale(0.98);
+  }
+}
+
+/* Custom ASCII decoration */
+.ascii-corner::before {
+  content: '┌─';
+  @apply font-mono text-copper text-xs;
+}
+.ascii-corner::after {
+  content: '─┐';
+  @apply font-mono text-copper text-xs;
+}

@@ -1,0 +1,103 @@
+---
+import { getDictionary, type Locale } from '../i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const dict = getDictionary(locale);
+const nav = dict.nav;
+
+const quickFacts = {
+  zh: { labels: { location: '所在地', languages: '语言', sector: '领域', focus: '专注', status: '状态' }, values: { sector: '科技分销', focus: 'AI · 组织设计', status: '● 运营中' } },
+  en: { labels: { location: 'LOCATION', languages: 'LANGUAGES', sector: 'SECTOR', focus: 'FOCUS', status: 'STATUS' }, values: { sector: 'TECH DISTRIBUTION', focus: 'AI · ORG DESIGN', status: '● OPERATING' } },
+  es: { labels: { location: 'UBICACIÓN', languages: 'IDIOMAS', sector: 'SECTOR', focus: 'ENFOQUE', status: 'ESTADO' }, values: { sector: 'DISTRIBUCIÓN TECNOLÓGICA', focus: 'IA · DISEÑO ORGANIZACIONAL', status: '● ACTIVO' } }
+};
+const qf = quickFacts[locale].labels;
+const qfv = quickFacts[locale].values;
+---
+
+<section class="min-h-screen grid-12 px-6 md:px-12 pt-24 pb-12 relative overflow-hidden">
+  <!-- ASCII Decoration -->
+  <div class="col-span-12 absolute top-24 left-6 md:left-12 font-mono text-[10px] text-copper/40 uppercase tracking-widest pointer-events-none select-none">
+    ╔══════════════════════════════════════════════════════════════════╗<br/>
+    ║  YIFAN.ZHAO  //  ENTREPRENEUR  //  MEXICO_CITY  //  v2026.06  ║<br/>
+    ╚══════════════════════════════════════════════════════════════════╝
+  </div>
+
+  <div class="col-span-12 lg:col-span-8 flex flex-col justify-center pt-24 relative z-10" data-reveal>
+    <div class="label-mono text-copper mb-6 flex items-center gap-3">
+      <span class="w-8 h-px bg-copper"></span>
+      {dict.hero.eyebrow}
+    </div>
+    <h1 class="heading-display mb-8 whitespace-pre-line" data-typewriter>{dict.hero.title}</h1>
+    <p class="text-lg md:text-xl max-w-2xl leading-relaxed text-ink/70 dark:text-paper/70 whitespace-pre-line mb-12" data-reveal>
+      {dict.hero.subtitle}
+    </p>
+    <div class="flex flex-wrap gap-4">
+      <a href="#contact" class="magnetic btn-beam inline-flex items-center gap-2 px-6 py-3 bg-copper text-paper font-mono text-sm uppercase tracking-wider hover:bg-ink hover:text-paper transition-colors glow-ring" data-magnetic="0.25">
+        {dict.hero.cta}
+      </a>
+      <a href="#now" class="magnetic btn-beam inline-flex items-center gap-2 px-6 py-3 border border-ink/20 dark:border-paper/20 font-mono text-sm uppercase tracking-wider hover:border-copper hover:text-copper transition-colors glow-ring" data-magnetic="0.2">
+        ↓ {dict.nav.now}
+      </a>
+    </div>
+  </div>
+
+  <!-- Right side: Photo + Quick Facts -->
+  <aside class="hidden lg:flex col-span-4 flex-col gap-6 pt-24">
+    <!-- Photo frame with banknote-style border -->
+    <div class="photo-frame" data-reveal>
+      <div class="photo-frame-inner">
+        <img src="/images/yifan-photo.png" alt="Yifan Zhao" class="w-full h-full object-cover" />
+      </div>
+      <div class="photo-frame-corner photo-frame-corner--tl">┌</div>
+      <div class="photo-frame-corner photo-frame-corner--tr">┐</div>
+      <div class="photo-frame-corner photo-frame-corner--bl">└</div>
+      <div class="photo-frame-corner photo-frame-corner--br">┘</div>
+    </div>
+
+    <!-- Quick Facts -->
+    <div class="ascii-corner w-full border border-ink/10 dark:border-paper/10 p-6" data-reveal>
+      <div class="label-mono text-ink/50 dark:text-paper/50 mb-4">// QUICK_FACTS</div>
+      <div class="space-y-3 font-mono text-xs">
+        <div class="flex justify-between items-center">
+          <span class="text-ink/50 dark:text-paper/50 flex items-center gap-2">
+            <img src="/images/icon-location.png" alt="" class="w-4 h-4 invert dark:invert-0" style="filter: brightness(0) saturate(100%); opacity: 0.5;" />
+            {qf.location}
+          </span>
+          <span>CDMX, MX</span>
+        </div>
+        <div class="flex justify-between items-center">
+          <span class="text-ink/50 dark:text-paper/50 flex items-center gap-2">
+            <img src="/images/icon-network.png" alt="" class="w-4 h-4" style="filter: brightness(0) saturate(100%); opacity: 0.5;" />
+            {qf.languages}
+          </span>
+          <span>ZH · EN · ES</span>
+        </div>
+        <div class="flex justify-between items-center">
+          <span class="text-ink/50 dark:text-paper/50 flex items-center gap-2">
+            <img src="/images/icon-network.png" alt="" class="w-4 h-4" style="filter: brightness(0) saturate(100%); opacity: 0.5;" />
+            {qf.sector}
+          </span>
+          <span>{qfv.sector}</span>
+        </div>
+        <div class="flex justify-between items-center">
+          <span class="text-ink/50 dark:text-paper/50 flex items-center gap-2">
+            <img src="/images/icon-ai.png" alt="" class="w-4 h-4" style="filter: brightness(0) saturate(100%); opacity: 0.5;" />
+            {qf.focus}
+          </span>
+          <span>{qfv.focus}</span>
+        </div>
+        <div class="flex justify-between items-center">
+          <span class="text-ink/50 dark:text-paper/50 flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-copper animate-pulse"></span>
+            {qf.status}
+          </span>
+          <span class="text-copper">{qfv.status}</span>
+        </div>
+      </div>
+    </div>
+  </aside>
+</section>
