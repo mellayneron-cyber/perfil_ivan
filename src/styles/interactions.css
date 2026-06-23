@@ -176,10 +176,13 @@
   content: '';
   position: absolute;
   inset: 0;
-  background: var(--bg-color, #FAFAF7);
+  background: var(--bg-color, #F5F1E8);
   z-index: 1;
   transform-origin: top;
   transition: transform 1400ms cubic-bezier(0.7, 0, 0.3, 1);
+}
+.dark [data-wipe-reveal]::before {
+  background: var(--bg-color, #0A0A0A);
 }
 [data-wipe-reveal].is-wiped::before {
   transform: scaleY(0);

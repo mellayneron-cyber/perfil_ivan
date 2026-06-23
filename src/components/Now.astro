@@ -9,7 +9,8 @@ const { locale } = Astro.props;
 const dict = getDictionary(locale);
 
 // Banknote-style icon mapping for each Now item
-const iconMap = ['/images/icon-network.png', '/images/icon-content.png', '/images/icon-ai.png'];
+const base = import.meta.env.BASE_URL;
+const iconMap = [`${base}/images/icon-network.png`, `${base}/images/icon-content.png`, `${base}/images/icon-ai.png`];
 ---
 
 <section id="now" class="grid-12 px-6 md:px-12 py-24 border-t border-ink/10 dark:border-paper/10 relative overflow-hidden">
